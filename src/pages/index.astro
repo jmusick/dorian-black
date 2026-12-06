@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import ExternalLink from "../components/ExternalLink.astro";
 import Layout from "../layouts/Layout.astro";
-import { AFTER_TONIGHT, LATEST, albumLinks, formatDuration, isReleased, listenLinks, releaseDay, releaseRuntime } from "../data/album";
+import { AFTER_TONIGHT, LATEST, albumLinks, formatDuration, isReleased, listenLinks, releaseDay, releaseRuntime, spotifyAlbumId } from "../data/album";
 import { COVERS } from "../data/covers";
 import { ARTIST_GENRE, META_DESCRIPTIONS, SITE_NAME, SITE_URL } from "../config/site";
 import { buildSchemaGraph } from "../lib/schema";
@@ -24,8 +24,8 @@ const latestLinks = listenLinks(LATEST);
 const catalog = AFTER_TONIGHT;
 const catalogLinks = albumLinks(catalog);
 const playerRelease = latestOut && LATEST.spotifyUrl ? LATEST : catalog;
-const spotifyAlbumId = playerRelease.spotifyUrl?.match(/open\.spotify\.com\/album\/([A-Za-z0-9]+)/)?.[1];
-const spotifyEmbedUrl = `https://open.spotify.com/embed/album/${spotifyAlbumId}?utm_source=generator&theme=0`;
+const playerAlbumId = spotifyAlbumId(playerRelease);
+const spotifyEmbedUrl = playerAlbumId && `https://open.spotify.com/embed/album/${playerAlbumId}?utm_source=generator&theme=0`;
 const spotifyEmbedHeight = Math.min(760, Math.max(352, 170 + playerRelease.tracks.length * 34));
 ---
 
@@ -103,7 +103,7 @@ const spotifyEmbedHeight = Math.min(760, Math.max(352, 170 + playerRelease.track
 				))}
 			</ol>
 
-			{playerRelease.spotifyUrl && (
+			{playerRelease.spotifyUrl && playerAlbumId && (
 				<div class="spotify-embed" data-spotify-embed>
 					<button type="button" class="spotify-facade" data-spotify-load>
 						<span class="spotify-facade-title">Load the {playerRelease.title} player</span>

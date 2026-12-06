@@ -62,7 +62,9 @@ visual styling or copy.
   components. `isReleased()` compares against the build date, so release-day
   copy changes need a rebuild. `listenLinks()` decides each release's
   pre-save/store buttons and their order for Home, Music and the JSON-LD
-  `sameAs`; add a new store there, not in the pages.
+  `sameAs`; add a new store there, not in the pages. `spotifyAlbumId()` parses the album ID out of
+  `spotifyUrl` (null if it isn't an album link); the Home player renders only
+  when it finds one.
 - `src/data/covers.ts` — cover image per release slug, kept out of
   `album.ts` so that file has no asset imports.
 - `src/lib/schema.ts` — builds the site's linked JSON-LD `@graph` from

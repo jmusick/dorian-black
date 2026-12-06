@@ -201,6 +201,16 @@ export function albumLinks(release: Release): ListenLink[] {
 }
 
 /**
+ * The Spotify album ID in a release's `spotifyUrl`, or null when there is no
+ * URL or it isn't an album link. Accepts an optional `intl-xx/` segment
+ * (Spotify's localized share links) and ignores any query string.
+ */
+export function spotifyAlbumId(release: Release): string | null {
+	const match = release.spotifyUrl?.match(/open\.spotify\.com\/(?:intl-[a-z]+(?:-[a-z]+)?\/)?album\/([A-Za-z0-9]+)/i);
+	return match?.[1] ?? null;
+}
+
+/**
  * Parses an "m:ss" duration into an ISO 8601 duration (for `<time datetime>`)
  * and a spoken form for screen readers, e.g. "4:23" -> "PT4M23S" /
  * "4 minutes 23 seconds".

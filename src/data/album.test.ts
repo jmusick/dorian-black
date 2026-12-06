@@ -20,6 +20,7 @@ import {
 	listenLinks,
 	releaseRuntime,
 	releaseStatus,
+	spotifyAlbumId,
 	type Release,
 	type Track,
 } from "./album.ts";
@@ -199,5 +200,32 @@ describe("releaseRuntime", () => {
 		// 20 tracks x 3:30 = 4,200 s = 1 h 10 m.
 		const tracks = Array.from({ length: 20 }, (_, i) => track(i + 1, "3:30"));
 		assert.equal(releaseRuntime(makeRelease({ tracks })), "1h 10m");
+	});
+});
+
+describe("spotifyAlbumId", () => {
+	const ID = "58vAqxS5rcvZA5tt9TjVEG";
+	const idFor = (spotifyUrl: string | null) => spotifyAlbumId(makeRelease({ spotifyUrl }));
+
+	test("reads the ID from a plain album URL", () => {
+		assert.equal(idFor(`https://open.spotify.com/album/${ID}`), ID);
+	});
+
+	test("ignores a query string", () => {
+		assert.equal(idFor(`https://open.spotify.com/album/${ID}?si=abc`), ID);
+	});
+
+	test("accepts an intl-xx segment", () => {
+		assert.equal(idFor(`https://open.spotify.com/intl-de/album/${ID}`), ID);
+		assert.equal(idFor(`https://open.spotify.com/intl-pt-br/album/${ID}?si=abc`), ID);
+	});
+
+	test("returns null without a URL", () => {
+		assert.equal(idFor(null), null);
+	});
+
+	test("returns null for a non-album Spotify URL", () => {
+		assert.equal(idFor("https://open.spotify.com/artist/abc123"), null);
+		assert.equal(idFor("https://open.spotify.com/intl-de/track/abc123"), null);
 	});
 });
