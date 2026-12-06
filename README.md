@@ -151,7 +151,9 @@ Request handling, in order (each failure returns JSON `{ "error": ... }`):
 6. Turnstile siteverify: the token must be at most 2048 characters, `success`
    must be true, and `hostname` and `action` must match (`dorianblack.com` and
    `contact`; the widget sets `data-action="contact"`). `error-codes` are logged.
-7. Email Sending call; `201` on success, `502` on upstream failure. Missing
+   An unreachable siteverify, or one that takes over 10 s, returns `502`.
+7. Email Sending call; `201` on success, `502` on upstream failure or after a
+   10 s timeout. Missing
    secrets return a generic `503`; the missing names go to the Worker logs only.
 
 Rate limiting uses a Workers Rate Limiting binding (`CONTACT_LIMITER`,

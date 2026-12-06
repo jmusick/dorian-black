@@ -272,6 +272,8 @@ const functionUnavailable = import.meta.env.DEV;
 						website: data.get("website"),
 						captchaToken,
 					}),
+					// Longer than both Worker timeouts (10 s each) combined.
+					signal: AbortSignal.timeout(25_000),
 				});
 
 				const result = (await response.json().catch(() => null)) as

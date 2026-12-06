@@ -43,6 +43,32 @@ const DEFAULT_FROM = "contact@dorianblack.com";
 /** Destination inbox — keep in step with CONTACT_EMAIL in src/config/site.ts. */
 const DEFAULT_TO = "hello@dorianblack.com";
 
+// A Worker has no wall-clock limit while it waits on a subrequest, so each
+// upstream call gets its own deadline. The caller's catch maps the abort to a 502.
+// An email that Email Sending accepts after the deadline still goes out, so a
+// visitor who retries sends a duplicate; the "timed out" log line marks those.
+const UPSTREAM_TIMEOUT_MS = 10_000;
+
+const withUpstreamTimeout = async <T>(
+	label: string,
+	run: (signal: AbortSignal) => Promise<T>,
+): Promise<T> => {
+	const controller = new AbortController();
+	let timedOut = false;
+	const timer = setTimeout(() => {
+		timedOut = true;
+		controller.abort();
+	}, UPSTREAM_TIMEOUT_MS);
+	try {
+		return await run(controller.signal);
+	} catch (error) {
+		if (timedOut) console.error(JSON.stringify({ message: `${label} request timed out` }));
+		throw error;
+	} finally {
+		clearTimeout(timer);
+	}
+};
+
 const json = (
 	payload: Record<string, unknown>,
 	status = 200,
@@ -163,12 +189,15 @@ const verifyTurnstile = async (
 	if (remoteIp) body.set("remoteip", remoteIp);
 
 	try {
-		const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-			method: "POST",
-			headers: { "Content-Type": "application/x-www-form-urlencoded" },
-			body: body.toString(),
+		const data = await withUpstreamTimeout("Turnstile", async (signal) => {
+			const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+				method: "POST",
+				headers: { "Content-Type": "application/x-www-form-urlencoded" },
+				body: body.toString(),
+				signal,
+			});
+			return (await response.json()) as SiteverifyResponse | null;
 		});
-		const data = (await response.json()) as SiteverifyResponse | null;
 
 		const failed = { ok: false, status: 400, error: "Verification failed. Please try again." } as const;
 		if (!data?.success) {
@@ -202,29 +231,32 @@ const sendEmail = async (
 	message: { to: string; from: string; subject: string; text: string; html: string; replyTo: string },
 	env: Env,
 ): Promise<void> => {
-	const response = await fetch(
-		`https://api.cloudflare.com/client/v4/accounts/${env.CLOUDFLARE_ACCOUNT_ID}/email/sending/send`,
-		{
-			method: "POST",
-			headers: {
-				Authorization: `Bearer ${env.CLOUDFLARE_API_TOKEN}`,
-				"Content-Type": "application/json",
+	const { response, data } = await withUpstreamTimeout("Email Sending", async (signal) => {
+		const response = await fetch(
+			`https://api.cloudflare.com/client/v4/accounts/${env.CLOUDFLARE_ACCOUNT_ID}/email/sending/send`,
+			{
+				method: "POST",
+				headers: {
+					Authorization: `Bearer ${env.CLOUDFLARE_API_TOKEN}`,
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({
+					to: message.to,
+					from: message.from,
+					subject: message.subject,
+					text: message.text,
+					html: message.html,
+					// Cloudflare's REST schema requires this exact snake_case field.
+					reply_to: message.replyTo,
+				}),
+				signal,
 			},
-			body: JSON.stringify({
-				to: message.to,
-				from: message.from,
-				subject: message.subject,
-				text: message.text,
-				html: message.html,
-				// Cloudflare's REST schema requires this exact snake_case field.
-				reply_to: message.replyTo,
-			}),
-		},
-	);
-
-	const data = (await response.json().catch(() => null)) as
-		| { success?: boolean; errors?: { message?: string }[] }
-		| null;
+		);
+		const data = (await response.json().catch(() => null)) as
+			| { success?: boolean; errors?: { message?: string }[] }
+			| null;
+		return { response, data };
+	});
 
 	if (!response.ok || !data?.success) {
 		throw new Error(

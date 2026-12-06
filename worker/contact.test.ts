@@ -103,6 +103,32 @@ const sentEmail = () => {
 	return JSON.parse(String(calls[0].init?.body)) as Record<string, string>;
 };
 
+// Resolves only through abort: rejects with an AbortError when init.signal fires, as real fetch does.
+let stalledFetchStarted = false;
+const neverResolves = (init?: RequestInit): Promise<Response> => {
+	stalledFetchStarted = true;
+	return new Promise<Response>((_resolve, reject) => {
+		init?.signal?.addEventListener("abort", () => reject(new DOMException("aborted", "AbortError")));
+	});
+};
+
+const sendAfterTimeout = async () => {
+	mock.timers.enable({ apis: ["setTimeout"] });
+	try {
+		stalledFetchStarted = false;
+		const pending = send(post(validPayload()));
+		// Let the handler reach the stalled fetch (its timer is set by then) before advancing the clock.
+		for (let i = 0; !stalledFetchStarted; i++) {
+			if (i === 100) throw new Error("the stalled fetch was never called");
+			await new Promise<void>((resolve) => setImmediate(resolve));
+		}
+		mock.timers.tick(10_000);
+		return await pending;
+	} finally {
+		mock.timers.reset();
+	}
+};
+
 beforeEach(() => {
 	fetchCalls = [];
 	siteverifyResult = { success: true, hostname: "dorianblack.com", action: "contact" };
@@ -194,6 +220,17 @@ describe("happy path", () => {
 
 		assert.equal(response.status, 502);
 		assert.doesNotMatch(JSON.stringify(body), /upstream secret detail/);
+	});
+
+	test("a stalled Email Sending request times out with a 502", async () => {
+		globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) =>
+			String(input) === EMAIL_SEND_URL ? neverResolves(init) : stubFetch(input, init)) as typeof fetch;
+
+		const { response, body } = await sendAfterTimeout();
+
+		assert.equal(response.status, 502);
+		assert.equal(body.error, "Could not send your message. Please try again in a moment.");
+		assert.doesNotMatch(JSON.stringify(body), /timed out|timeout|cloudflare|email sending/i);
 	});
 });
 
@@ -497,6 +534,18 @@ describe("Turnstile", () => {
 		const { response } = await send(post(validPayload()));
 
 		assert.equal(response.status, 502);
+	});
+
+	test("a stalled siteverify request times out with a 502", async () => {
+		globalThis.fetch = ((_input: string | URL | Request, init?: RequestInit) =>
+			neverResolves(init)) as typeof fetch;
+
+		const { response, body } = await sendAfterTimeout();
+
+		assert.equal(response.status, 502);
+		assert.equal(body.error, "Could not reach the verification service.");
+		assert.doesNotMatch(JSON.stringify(body), /timed out|timeout|turnstile|cloudflare/i);
+		assert.equal(emailCalls().length, 0);
 	});
 });
 
