@@ -159,7 +159,15 @@ and accessibility audit on 2026-10-11 filed issues #1–#25.
   use the flagged placeholder or ask.
 - `astro.config.mjs` `site`, `src/config/site.ts` `SITE_URL`, and
   `public/robots.txt`'s `Sitemap:` line must all point at the same domain
-  (`dorianblack.com`) — nothing else in the codebase hardcodes it.
+  (`dorianblack.com`).
+- The Worker keeps its own copy of the domain: `worker/contact.ts`
+  (`DEFAULT_ORIGIN`, `DEFAULT_TURNSTILE_HOSTNAME`, `DEFAULT_FROM`,
+  `DEFAULT_TO`, and the email text) and `wrangler.toml` (`routes` and
+  `[vars]`). It can't import `site.ts`, which pulls in `package.json`,
+  `album.ts` and `import.meta.env`. `worker-configuration.d.ts` (generated
+  by `wrangler types` from `[vars]`) and `worker/contact.test.ts` repeat it
+  too. If the domain ever moves, update all of these together; otherwise the
+  Worker's origin and Turnstile hostname checks reject every submission.
 
 ## Accessibility guardrails
 

@@ -5,9 +5,9 @@ import { AFTER_TONIGHT, LATEST, formatReleaseDate, isReleased } from "../data/al
 export const SITE_VERSION: string = pkg.version;
 
 /**
- * Single source of truth for the public origin. Change this (and `site` in
- * astro.config.mjs) once the real domain is registered — nothing else
- * hardcodes a URL.
+ * Single source of truth for the site's public origin. If the domain moves,
+ * change this with `site` in astro.config.mjs and the other copies listed in
+ * AGENTS.md (the Worker can't import this file).
  */
 export const SITE_URL = "https://dorianblack.com";
 export const SITE_NAME = "Dorian Black";
