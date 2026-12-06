@@ -1,9 +1,10 @@
 ---
 import { Image } from "astro:assets";
+import ExternalLink from "../components/ExternalLink.astro";
 import Layout from "../layouts/Layout.astro";
 import { RELEASES, formatDuration, formatReleaseDate, isReleased, listenLinks, releaseRuntime, releaseStatus } from "../data/album";
 import { COVERS } from "../data/covers";
-import { ACTIVE_SOCIALS, META_DESCRIPTIONS, NEW_TAB_HINT, SITE_NAME, SITE_URL, SOCIAL_REL, socialLabel } from "../config/site";
+import { ACTIVE_SOCIALS, META_DESCRIPTIONS, SITE_NAME, SITE_URL, SOCIAL_REL, socialLabel } from "../config/site";
 import { buildSchemaGraph } from "../lib/schema";
 
 const canonicalUrl = `${SITE_URL}/music/`;
@@ -55,13 +56,11 @@ const structuredData = await buildSchemaGraph({ album: true });
 									{/* Store profiles fill in for stores the release has no album link for. */}
 									{listenLinks(release, { profiles: ACTIVE_SOCIALS }).map((link) =>
 										link.profile ? (
-											<a class="btn btn-secondary" href={link.href} target="_blank" rel={SOCIAL_REL} aria-label={socialLabel(link.profile)}>
+											<ExternalLink class="btn btn-secondary" href={link.href} rel={SOCIAL_REL} aria-label={socialLabel(link.profile)}>
 												{link.label}
-											</a>
+											</ExternalLink>
 										) : (
-											<a class={link.primary ? "btn btn-primary" : "btn btn-secondary"} href={link.href} target="_blank" rel="noopener noreferrer">
-												{link.label}<span class="visually-hidden"> {NEW_TAB_HINT}</span>
-											</a>
+											<ExternalLink class={link.primary ? "btn btn-primary" : "btn btn-secondary"} href={link.href}>{link.label}</ExternalLink>
 										),
 									)}
 								</div>

@@ -1,6 +1,7 @@
 ---
-import { Icon } from "astro-icon/components";
-import { ACTIVE_SOCIALS, SOCIAL_REL, socialLabel, GA_MEASUREMENT_ID, SITE_NAME, SITE_VERSION } from "../config/site";
+import ExternalLink from "./ExternalLink.astro";
+import SocialNav from "./SocialNav.astro";
+import { GA_MEASUREMENT_ID, SITE_NAME, SITE_VERSION } from "../config/site";
 
 const year = new Date().getFullYear();
 ---
@@ -8,21 +9,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
 	<span class="footer-mark">{SITE_NAME}</span>
 
-	{ACTIVE_SOCIALS.length > 0 && (
-		<nav class="social-nav" aria-label="Social media, footer">
-			{ACTIVE_SOCIALS.map((s) => (
-				<a
-					href={s.href}
-					target="_blank"
-					rel={SOCIAL_REL}
-					aria-label={socialLabel(s)}
-					class="social-link"
-				>
-					<Icon name={s.icon} aria-hidden="true" />
-				</a>
-			))}
-		</nav>
-	)}
+	<SocialNav label="Social media, footer" />
 
 	<div class="footer-legal">
 		<span>© {year} {SITE_NAME} · v{SITE_VERSION} · <a href="/privacy-policy/">Privacy Policy</a>{GA_MEASUREMENT_ID && (
@@ -32,6 +19,6 @@ const year = new Date().getFullYear();
 				<button type="button" class="footer-link-button" data-cookie-preferences>Cookie choices</button>
 			</>
 		)}</span>
-		<span class="footer-credit">Site design by <a href="https://stonedragonmedia.com/" target="_blank" rel="noopener noreferrer">Stone Dragon Media, LLC<span class="visually-hidden"> (opens in a new tab)</span></a></span>
+		<span class="footer-credit">Site design by <ExternalLink href="https://stonedragonmedia.com/">Stone Dragon Media, LLC</ExternalLink></span>
 	</div>
 </footer>

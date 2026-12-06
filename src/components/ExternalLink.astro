@@ -1,0 +1,21 @@
+---
+/**
+ * An external link for a new tab: the one place that sets the new-tab target.
+ * It defaults to a noopener/noreferrer rel, and appends the visually hidden
+ * NEW_TAB_HINT unless an aria-label is passed (that label must carry the hint
+ * itself, as socialLabel() does).
+ */
+import { NEW_TAB_HINT } from "../config/site";
+
+interface Props {
+	href: string;
+	/** Must keep noopener noreferrer; SOCIAL_REL adds `me` for profile links. */
+	rel?: string;
+	class?: string;
+	"aria-label"?: string;
+}
+
+const { href, rel = "noopener noreferrer", class: className, "aria-label": ariaLabel } = Astro.props;
+---
+
+<a href={href} target="_blank" rel={rel} aria-label={ariaLabel} class={className}><slot />{!ariaLabel && <span class="visually-hidden"> {NEW_TAB_HINT}</span>}</a>

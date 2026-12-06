@@ -44,7 +44,9 @@ visual styling or copy.
   Open Graph, Twitter, JSON-LD), skip link, header, `<main id="main">`, footer,
   and the cookie banner.
 - `src/components/` — `SiteHeader.astro` (nav + mobile menu toggle),
-  `SiteFooter.astro`, `CookieConsent.astro` (GA consent banner).
+  `SiteFooter.astro`, `CookieConsent.astro` (GA consent banner),
+  `ExternalLink.astro` (every new-tab link) and `SocialNav.astro` (the
+  `ACTIVE_SOCIALS` icon list in the header, footer and Contact page).
 - `src/config/site.ts` — single source of truth for site URL, name, tagline,
   `SOCIALS` (streaming/social links), contact email, Turnstile site key, and
   GA measurement ID. Entries with `href: null` are auto-hidden by the
@@ -225,7 +227,11 @@ Target WCAG 2.2 AA. Don't regress what already passes:
   A new fixed-URL file in `public/` needs its own rule there. Small page
   `<style>` blocks are inlined by Astro (`inlineStylesheets: "auto"`), which
   the CSP's `style-src 'unsafe-inline'` allows.
-- External `target="_blank"` links keep `rel="noopener noreferrer"`.
+- External links use `ExternalLink.astro`, the only place that sets
+  `target="_blank"`. It defaults to `rel="noopener noreferrer"` and adds the
+  visually hidden `NEW_TAB_HINT` unless an `aria-label` (which must carry the
+  hint itself, as `socialLabel()` does) is passed. Profile links pass
+  `rel={SOCIAL_REL}`.
 - Client scripts write user-visible text with `textContent`, never
   `innerHTML`. `set:html` is only for static JSON-LD built from repo data.
 - The contact handler must validate and length-cap every field, strip control

@@ -2,7 +2,8 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import logo from "../assets/logo-transparent.png";
-import { ACTIVE_SOCIALS, SOCIAL_REL, socialLabel, SITE_NAME } from "../config/site";
+import SocialNav from "./SocialNav.astro";
+import { ACTIVE_SOCIALS, SITE_NAME } from "../config/site";
 
 interface Props {
 	active?: "home" | "music" | "about" | "contact";
@@ -39,19 +40,7 @@ const { active = "home" } = Astro.props;
 			{ACTIVE_SOCIALS.length > 0 && (
 				<>
 					<div class="site-head-divider" aria-hidden="true"></div>
-					<nav class="social-nav" aria-label="Social media, header">
-						{ACTIVE_SOCIALS.map((s) => (
-							<a
-								href={s.href}
-								target="_blank"
-								rel={SOCIAL_REL}
-								aria-label={socialLabel(s)}
-								class="social-link"
-							>
-								<Icon name={s.icon} aria-hidden="true" />
-							</a>
-						))}
-					</nav>
+					<SocialNav label="Social media, header" />
 				</>
 			)}
 		</div>

@@ -1,0 +1,21 @@
+---
+/** Icon links to the artist's live profiles (ACTIVE_SOCIALS). Renders nothing when there are none. */
+import { Icon } from "astro-icon/components";
+import ExternalLink from "./ExternalLink.astro";
+import { ACTIVE_SOCIALS, SOCIAL_REL, socialLabel } from "../config/site";
+
+/** Name the nav with either an aria-label or the id of a visible heading. */
+type Props = { label: string; labelledby?: never } | { labelledby: string; label?: never };
+
+const { label, labelledby } = Astro.props;
+---
+
+{ACTIVE_SOCIALS.length > 0 && (
+	<nav class="social-nav" aria-label={label} aria-labelledby={labelledby}>
+		{ACTIVE_SOCIALS.map((s) => (
+			<ExternalLink href={s.href} rel={SOCIAL_REL} aria-label={socialLabel(s)} class="social-link">
+				<Icon name={s.icon} aria-hidden="true" />
+			</ExternalLink>
+		))}
+	</nav>
+)}

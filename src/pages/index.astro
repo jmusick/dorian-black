@@ -1,9 +1,10 @@
 ---
 import { Image } from "astro:assets";
+import ExternalLink from "../components/ExternalLink.astro";
 import Layout from "../layouts/Layout.astro";
 import { AFTER_TONIGHT, LATEST, albumLinks, formatDuration, isReleased, listenLinks, releaseDay, releaseRuntime } from "../data/album";
 import { COVERS } from "../data/covers";
-import { ARTIST_GENRE, META_DESCRIPTIONS, NEW_TAB_HINT, SITE_NAME, SITE_URL } from "../config/site";
+import { ARTIST_GENRE, META_DESCRIPTIONS, SITE_NAME, SITE_URL } from "../config/site";
 import { buildSchemaGraph } from "../lib/schema";
 
 const canonicalUrl = `${SITE_URL}/`;
@@ -56,9 +57,7 @@ const spotifyEmbedHeight = Math.min(760, Math.max(352, 170 + playerRelease.track
 				<p class="hero-sub">{LATEST.blurb}</p>
 				<div class="hero-cta">
 					{latestLinks.map((link) => (
-						<a class={link.primary ? "btn btn-primary btn-lg" : "btn btn-secondary btn-lg"} href={link.href} target="_blank" rel="noopener noreferrer">
-							{link.label}<span class="visually-hidden"> {NEW_TAB_HINT}</span>
-						</a>
+						<ExternalLink class={link.primary ? "btn btn-primary btn-lg" : "btn btn-secondary btn-lg"} href={link.href}>{link.label}</ExternalLink>
 					))}
 				</div>
 				<p><a href={`/music/#${LATEST.slug}`}>See the full {LATEST.title} tracklist</a></p>
@@ -125,9 +124,7 @@ const spotifyEmbedHeight = Math.min(760, Math.max(352, 170 + playerRelease.track
 					</template>
 					<noscript>
 						<p class="spotify-noscript">
-							<a href={playerRelease.spotifyUrl} target="_blank" rel="noopener noreferrer">
-								Listen to {playerRelease.title} on Spotify<span class="visually-hidden"> {NEW_TAB_HINT}</span>
-							</a>
+							<ExternalLink href={playerRelease.spotifyUrl}>Listen to {playerRelease.title} on Spotify</ExternalLink>
 						</p>
 					</noscript>
 				</div>
@@ -146,9 +143,7 @@ const spotifyEmbedHeight = Math.min(760, Math.max(352, 170 + playerRelease.track
 
 			<div class="hero-cta">
 				{catalogLinks.map((link) => (
-					<a class="btn btn-secondary" href={link.href} target="_blank" rel="noopener noreferrer">
-						{link.label}<span class="visually-hidden"> {NEW_TAB_HINT}</span>
-					</a>
+					<ExternalLink class="btn btn-secondary" href={link.href}>{link.label}</ExternalLink>
 				))}
 			</div>
 		</section>

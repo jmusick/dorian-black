@@ -1,5 +1,5 @@
 ---
-import { Icon } from "astro-icon/components";
+import SocialNav from "../components/SocialNav.astro";
 import Layout from "../layouts/Layout.astro";
 import {
 	ACTIVE_SOCIALS,
@@ -7,8 +7,6 @@ import {
 	META_DESCRIPTIONS,
 	SITE_NAME,
 	SITE_URL,
-	SOCIAL_REL,
-	socialLabel,
 	TURNSTILE_SITE_KEY,
 } from "../config/site";
 import { CONTACT_LIMITS } from "../config/contact-limits";
@@ -137,19 +135,7 @@ const functionUnavailable = import.meta.env.DEV;
 			<section class="section contact-socials">
 				<p class="eyebrow">Elsewhere</p>
 				<h2 id="contact-socials-heading" style="margin-top: var(--space-3)">Listen and follow</h2>
-				<nav class="social-nav" aria-labelledby="contact-socials-heading">
-					{ACTIVE_SOCIALS.map((social) => (
-						<a
-							href={social.href}
-							target="_blank"
-							rel={SOCIAL_REL}
-							aria-label={socialLabel(social)}
-							class="social-link"
-						>
-							<Icon name={social.icon} aria-hidden="true" />
-						</a>
-					))}
-				</nav>
+				<SocialNav labelledby="contact-socials-heading" />
 			</section>
 		)}
 	</div>
@@ -448,7 +434,8 @@ const functionUnavailable = import.meta.env.DEV;
 		color: var(--ink-2);
 	}
 
-	.contact-socials .social-nav {
+	/* The nav is rendered by SocialNav.astro, outside this page's style scope. */
+	.contact-socials :global(.social-nav) {
 		justify-content: flex-start;
 		margin-top: var(--space-4);
 	}

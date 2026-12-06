@@ -1,4 +1,5 @@
 ---
+import ExternalLink from "../components/ExternalLink.astro";
 import Layout from "../layouts/Layout.astro";
 import { AFTER_TONIGHT, LATEST, formatReleaseDate, isReleased } from "../data/album";
 import { ACTIVE_SOCIALS, META_DESCRIPTIONS, SITE_NAME, SITE_URL, SOCIAL_REL, socialLabel } from "../config/site";
@@ -53,9 +54,9 @@ const bio = [
 				<h2 class="eyebrow">Elsewhere</h2>
 				<div class="hero-cta" style="margin-top: var(--space-4)">
 					{ACTIVE_SOCIALS.map((s) => (
-						<a class="btn btn-ghost" href={s.href} target="_blank" rel={SOCIAL_REL} aria-label={socialLabel(s)}>
+						<ExternalLink class="btn btn-ghost" href={s.href} rel={SOCIAL_REL} aria-label={socialLabel(s)}>
 							{s.label}
-						</a>
+						</ExternalLink>
 					))}
 				</div>
 			</section>
