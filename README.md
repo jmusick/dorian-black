@@ -78,7 +78,7 @@ npm install
 npm run dev                                  # static pages only
 npm run build
 npm run check                               # type check (astro sync + tsc --noEmit)
-npm test                                    # contact-handler tests (node:test, no network)
+npm test                                    # contact-handler and release-helper tests (node:test, no network)
 npm run dev:worker                          # includes /api/contact on :8787
 ```
 
