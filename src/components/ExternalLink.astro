@@ -9,13 +9,14 @@ import { NEW_TAB_HINT } from "../config/site";
 
 interface Props {
 	href: string;
-	/** Must keep noopener noreferrer; SOCIAL_REL adds `me` for profile links. */
+	/** Extra rel tokens, e.g. SOCIAL_REL's `me`; noopener noreferrer are always kept. */
 	rel?: string;
 	class?: string;
 	"aria-label"?: string;
 }
 
-const { href, rel = "noopener noreferrer", class: className, "aria-label": ariaLabel } = Astro.props;
+const { href, rel: extraRel = "", class: className, "aria-label": ariaLabel } = Astro.props;
+const rel = [...new Set([...extraRel.split(/\s+/).filter(Boolean), "noopener", "noreferrer"])].join(" ");
 ---
 
 <a href={href} target="_blank" rel={rel} aria-label={ariaLabel} class={className}><slot />{!ariaLabel && <span class="visually-hidden"> {NEW_TAB_HINT}</span>}</a>

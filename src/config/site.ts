@@ -93,7 +93,7 @@ export function socialLabel(s: SocialLink): string {
 /**
  * rel for the artist's own profile links: `me` declares identity (all SOCIALS
  * are the artist's own profiles); noopener/noreferrer are required for
- * target="_blank".
+ * new-tab links.
  */
 export const SOCIAL_REL = "me noopener noreferrer";
 
