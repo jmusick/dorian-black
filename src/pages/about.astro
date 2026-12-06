@@ -25,8 +25,7 @@ const bio = [
 	active="about"
 >
 	<div class="page">
-		<p class="eyebrow">About</p>
-		<h1 style="margin-top: var(--space-3)">{SITE_NAME} — Synth-pop artist</h1>
+		<h1>About {SITE_NAME}</h1>
 
 		<div
 			class="panel"
@@ -38,8 +37,7 @@ const bio = [
 		<hr class="rule" />
 
 		<section>
-			<p class="eyebrow">Contact</p>
-			<h2 style="margin-top: var(--space-3)">Bookings &amp; press</h2>
+			<h2>Bookings &amp; press</h2>
 			<p class="lede" style="margin-top: var(--space-4)">
 				For booking, press, licensing, collaborations, and other enquiries, use the
 				contact form, or hear the music on the <a href="/music/">{SITE_NAME} music page</a>.
@@ -51,7 +49,7 @@ const bio = [
 
 		{ACTIVE_SOCIALS.length > 0 && (
 			<section class="section">
-				<h2 class="eyebrow">Elsewhere</h2>
+				<h2>Listen and follow</h2>
 				<div class="hero-cta" style="margin-top: var(--space-4)">
 					{ACTIVE_SOCIALS.map((s) => (
 						<ExternalLink class="btn btn-ghost" href={s.href} rel={SOCIAL_REL} aria-label={socialLabel(s)}>

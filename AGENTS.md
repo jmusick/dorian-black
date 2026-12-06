@@ -197,6 +197,23 @@ Target WCAG 2.2 AA. Don't regress what already passes:
   `universal.css`.
 - Form fields need `<label for>`, `autocomplete` where applicable, and errors
   announced through a live region.
+- Touch targets are at least 44px; inline links in running text are the only
+  exception.
+
+## Design guardrails
+
+The design decisions behind the current look are listed in README "Visual
+style". When adding to the site:
+
+- No small tracked-uppercase labels above headings (the old `.eyebrow` class is
+  gone). Put the information in the heading or the sentence after it.
+- Keep glow (`--glow-magenta`) on the Home hero title only. Buttons, covers and
+  panels stay flat; hover changes color, not position or shadow.
+- Put `:hover` rules inside `@media (hover: hover)`, and only on elements that
+  are links or buttons.
+- Page titles that carry the artist's name use the two-tier `<h1>`: a
+  `.page-title-artist` span (with a visually hidden " —") and then the short
+  title.
 
 ## SEO guardrails
 

@@ -5,7 +5,7 @@ import "../styles/universal.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import CookieConsent from "../components/CookieConsent.astro";
-import { ANALYTICS_ID, GA_MEASUREMENT_ID, SITE_NAME, SITE_URL } from "../config/site";
+import { ANALYTICS_ID, GA_MEASUREMENT_ID, SITE_NAME, SITE_URL, SITE_VERSION } from "../config/site";
 import { LATEST } from "../data/album";
 import { buildSchemaGraph } from "../lib/schema";
 
@@ -45,7 +45,7 @@ const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
 const showConsentBanner = GA_MEASUREMENT_ID !== null;
 ---
 
-<html lang="en">
+<html lang="en" data-version={SITE_VERSION}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -1,24 +1,27 @@
 ---
+import { Image } from "astro:assets";
+import logo from "../assets/logo-transparent.png";
 import ExternalLink from "./ExternalLink.astro";
 import SocialNav from "./SocialNav.astro";
-import { GA_MEASUREMENT_ID, SITE_NAME, SITE_VERSION } from "../config/site";
+import { GA_MEASUREMENT_ID, SITE_NAME } from "../config/site";
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-	<span class="footer-mark">{SITE_NAME}</span>
+	<Image class="footer-mark" src={logo} alt={SITE_NAME} widths={[120, 240]} sizes="120px" />
 
 	<SocialNav label="Social media, footer" />
 
 	<div class="footer-legal">
-		<span>© {year} {SITE_NAME} · v{SITE_VERSION} · <a href="/privacy-policy/">Privacy Policy</a>{GA_MEASUREMENT_ID && (
-			<>
-				{" · "}
-				{/* Reopens the consent banner — see src/components/CookieConsent.astro. */}
+		<span>© {year} {SITE_NAME}</span>
+		<span class="footer-links">
+			<a href="/privacy-policy/">Privacy Policy</a>
+			{GA_MEASUREMENT_ID && (
+				/* Reopens the consent banner — see src/components/CookieConsent.astro. */
 				<button type="button" class="footer-link-button" data-cookie-preferences>Cookie choices</button>
-			</>
-		)}</span>
+			)}
+		</span>
 		<span class="footer-credit">Site design by <ExternalLink href="https://stonedragonmedia.com/">Stone Dragon Media, LLC</ExternalLink></span>
 	</div>
 </footer>

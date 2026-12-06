@@ -20,8 +20,10 @@ const structuredData = await buildSchemaGraph({ album: true });
 	active="music"
 >
 	<div class="page">
-		<p class="eyebrow">Music</p>
-		<h1 style="margin-top: var(--space-3)">{SITE_NAME} — {RELEASES.map((r) => r.title).join(" and ")}</h1>
+		<h1>
+			<span class="page-title-artist">{SITE_NAME}<span class="visually-hidden"> —</span></span>
+			{RELEASES.map((r) => r.title).join(" and ")}
+		</h1>
 
 		{RELEASES.map((release, i) => {
 			const out = isReleased(release);

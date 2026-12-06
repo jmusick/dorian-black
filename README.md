@@ -7,10 +7,31 @@ Built with [Astro](https://astro.build), deployed to [Cloudflare Workers](https:
 
 ## Visual style
 
-The site's visual language uses near-black backgrounds, magenta/violet/blue neon glow, and Audiowide/Rajdhani/Dancing Script type. Its design tokens and component styles live in [src/styles/universal.css](src/styles/universal.css).
+The site uses near-black backgrounds with magenta, violet and blue accents, Audiowide for display type and Rajdhani for text. The neon comes mostly from the album art and the logo, so the page itself stays flat around them. Design tokens and component styles live in [src/styles/universal.css](src/styles/universal.css).
+
+Decisions from the December 2026 design pass:
+
+- **Glow only on the Home hero title**, which echoes the neon logo. Buttons are flat
+  (solid magenta, or outlined blue) and change color on hover; covers and the
+  contact form have no colored glow.
+- **No small uppercase labels above headings.** A page title that needs the
+  artist's name puts it as a small cyan line inside the `<h1>`
+  (`.page-title-artist` on Music, `.hero-artist` on Home), so the heading keeps
+  the name for search without a long display line.
+- **Hover effects only on things you can click**, inside `@media (hover: hover)`.
+  Track rows and Music-page covers don't react to the pointer.
+- **Text:** body 18px, running text in `--ink-1`. Rajdhani's small x-height makes
+  16px read too small. Headings use `text-wrap: balance`.
+- **Phone layout:** on Home the cover sits right under the title, so the first
+  screen shows the record.
+- **Footer:** the logo image, the social icons, and the copyright, Privacy Policy
+  and Cookie choices with no dot separators. The package version is on
+  `<html data-version>` rather than in the footer.
+- Touch targets are at least 44px (social icons, menu button, footer links), and
+  `color-scheme: dark`, `::selection` and `scrollbar-color` follow the palette.
 
 **Unresolved brand details:**
-- Fonts (Audiowide, Rajdhani, Dancing Script) are Google Fonts approximations, not confirmed brand fonts.
+- Fonts (Audiowide, Rajdhani) are Google Fonts approximations, not confirmed brand fonts.
 - No real icon set — social icons currently use `astro-icon` + `simple-icons`, swap if a custom set shows up.
 - Bio copy on the About page is placeholder, written to match the documented voice guidelines, not approved artist copy.
 
