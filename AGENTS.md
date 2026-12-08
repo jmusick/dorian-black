@@ -13,7 +13,7 @@ visual styling or copy.
 ## Stack
 
 - **Astro 7** (static output), TypeScript, no UI framework — components are
-  `.astro` files with inline `<style>`/`<script>`. Node `>=22.12.0`.
+  `.astro` files with inline `<style>`/`<script>`. Node `>=22.18.0`.
 - Styling is hand-written CSS. Design tokens and shared component styles live
   in [src/styles/universal.css](src/styles/universal.css), imported first in
   `Layout.astro` so Astro bundles it into a hashed `/_astro/*.css` file. Its
@@ -39,7 +39,9 @@ visual styling or copy.
 - `src/pages/` — routes (`index.astro`, `about.astro`, `music.astro`,
   `contact.astro`, `privacy-policy.astro`, `404.astro`). Each page passes `title`,
   `description`, `canonicalUrl`, and optional `robots` / `structuredData` /
-  social-image props to the layout.
+  social-image props to the layout. Nav pages also pass `active`, which marks
+  their header link `aria-current="page"`; pages outside the nav (404, legal)
+  leave it unset.
 - `src/layouts/Layout.astro` — shared page shell: `<head>` metadata (canonical,
   Open Graph, Twitter, JSON-LD), skip link, header, `<main id="main">`, footer,
   and the cookie banner.

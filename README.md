@@ -137,8 +137,10 @@ Other branches (pull requests) run the preview command
 config but upload nothing; preview URLs stay off. The builder installs with
 npm 10.9.2. Build variables and runtime secrets are separate in Workers.
 
-Dependabot (`.github/dependabot.yml`) opens a monthly grouped PR for minor and
-patch npm updates. It skips `@types/node` majors, which follow the Node
+Dependabot (`.github/dependabot.yml`) opens monthly grouped npm PRs: one for
+Astro and the Cloudflare toolchain (`astro`, `@astrojs/*`, `wrangler`,
+`@cloudflare/*`), and one for other minor and patch updates, plus a monthly PR
+for GitHub Actions pins. It skips `@types/node` majors, which follow the Node
 `engines` floor in `package.json` and get bumped by hand alongside it.
 
 `public/_redirects` gives existing pages permanent (308) redirects to their
@@ -234,11 +236,5 @@ else gets a click-to-load button and nothing reaches Spotify until they click.
 ## Known issues and backlog
 
 A security, SEO, and accessibility audit on 2026-10-11 filed 25 GitHub issues,
-labelled by category and priority (`p1` first, then `p2`, `p3`). Most are
-fixed; still open:
-
-- [#13 programmatic contact form errors](https://github.com/jmusick/dorian-black/issues/13) (P3).
-- [#23 thin content and keyword headings](https://github.com/jmusick/dorian-black/issues/23) (P3).
-- [#25 oversized source images in `src/assets`](https://github.com/jmusick/dorian-black/issues/25) (P3).
-
-See [all open issues](https://github.com/jmusick/dorian-black/issues).
+labelled by category and priority (`p1` first, then `p2`, `p3`). All of them
+are fixed. See [all open issues](https://github.com/jmusick/dorian-black/issues).
