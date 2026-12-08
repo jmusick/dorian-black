@@ -5,11 +5,12 @@ import logo from "../assets/logo-transparent.png";
 import SocialNav from "./SocialNav.astro";
 import { ACTIVE_SOCIALS, SITE_NAME } from "../config/site";
 
-interface Props {
+export interface Props {
+	/** The nav page to mark as current. Pages outside the nav (404, legal) leave it unset. */
 	active?: "home" | "music" | "about" | "contact";
 }
 
-const { active = "home" } = Astro.props;
+const { active } = Astro.props;
 ---
 
 <header class="site-head">
