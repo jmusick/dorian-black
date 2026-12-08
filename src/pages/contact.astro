@@ -168,7 +168,8 @@ const functionUnavailable = import.meta.env.DEV;
 			if (field.name === "name") return value ? "" : "Enter your name.";
 			if (field.name === "email") {
 				if (!value) return "Enter your email address.";
-				return field.validity.typeMismatch || !field.checkValidity()
+				// The browser accepts "a@b"; worker/contact.ts also wants a dot in the domain.
+				return field.validity.typeMismatch || !field.checkValidity() || !/@[^@]+\.[^@]+$/.test(value)
 					? "Enter a valid email address, like name@example.com."
 					: "";
 			}
